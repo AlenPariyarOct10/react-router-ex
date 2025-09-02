@@ -1,31 +1,28 @@
 import React from 'react'
 import './App.css'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import NavBar from './components/NavBar';
-
-const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      element: <div><NavBar/>Home</div>
-    },
-    {
-      path: "/about",
-      element: <div><NavBar/>about</div>
-    }
-  ]
-);
-
+import DefaultLayout from './layout/DefaultLayout';
+import About from './pages/About';
+import NotFound from './pages/NotFound';
+import Home from './pages/Home';
+import Contact from './pages/Contact';
 
 
 function App() {
 
   return (
-   <>
-    <RouterProvider router={router}/>
-    </>
-
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<DefaultLayout/>}>
+          <Route index element={<Home/>}/>
+          <Route path="about" element={<About/>}/>
+          <Route path="contact" element={<Contact/>}/>
+          <Route path="*" element={<NotFound/>}/>
+        </Route>
+      </Routes>
+    </Router>
+  );
 }
 
 export default App
